@@ -43,7 +43,8 @@ Ho analizzato una applicazione semplice ([nginx-node-redis](https://github.com/d
 - Non esiste segmentazione di rete (tutti i container possono comunicare tra loro senza restrizioni).
 
 ## 5. Checklist di Hardening (CIS-like)
-In base alle analisi tramite [Trivy](https://github.com/aquasecurity/trivy) delle immagini di cui e' composta l'applicazione, e alla rilevazione di misconfiguration nel Compose, posso ricavare una checklist di hardening, che definisce delle pratiche incentrate a diminuire la superficie di attacco sulle immagini, e delle best-practice sulla definizione del Compose.
+In base alle analisi tramite [Trivy](https://github.com/aquasecurity/trivy) delle immagini di cui è composta l'applicazione, e alla rilevazione di misconfigurations nel Compose, ho ricavato una checklist di hardening.
+Questa definisce delle pratiche mirate a ridurre la superficie di attacco delle immagini, oltre a fornire anche best-practices sulla definizione e messa in sicurezza del Compose.
 
 ### Livello Immagine (Dockerfile)
 - [1] **Minimal Base Image:** Sostituzione di `latest` con immagini leggere (es. `alpine`).
