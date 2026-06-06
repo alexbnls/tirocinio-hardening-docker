@@ -1,6 +1,6 @@
 # Report di Baseline: Stato Iniziale dei Servizi
 
-Ho analizzato una applicazione semplice ([nginx-node-redis](https://github.com/dockersamples/nginx-node-redis)) composta da tre servizi: Node come server web, Redis come DB (NoSQL) e NGINX come reverse proxy per le richieste HTTP.
+Grazie al tool [Trivy](https://github.com/aquasecurity/trivy), ho analizzato una semplice applicazione ([nginx-node-redis](https://github.com/dockersamples/nginx-node-redis)) composta da tre servizi: Node come server web, Redis come DB (NoSQL) e NGINX come reverse proxy per le richieste HTTP.
 
 ## 1. Analisi Immagine Proxy (Nginx)
 
@@ -49,8 +49,8 @@ Ho analizzato una applicazione semplice ([nginx-node-redis](https://github.com/d
 
 ## 5. Checklist di Hardening (CIS-like)
 
-In base alle analisi tramite [Trivy](https://github.com/aquasecurity/trivy) delle immagini di cui è composta l'applicazione, e alla rilevazione di misconfigurations nel Compose, ho ricavato una checklist di hardening.
-Questa definisce delle pratiche mirate a ridurre la superficie di attacco delle immagini, oltre a fornire anche best-practices sulla definizione e messa in sicurezza del Compose.
+In base alle analisi effettuate tramite [Trivy](https://github.com/aquasecurity/trivy) delle immagini di cui è composta l'applicazione, e alla rilevazione di misconfigurations nel Compose, ho ricavato una checklist di hardening.
+Quest'ultima definisce delle pratiche mirate a ridurre la superficie di attacco delle immagini, oltre a fornire anche best-practices sulla definizione e messa in sicurezza del Compose.
 
 ### Livello Immagine (Dockerfile)
 
