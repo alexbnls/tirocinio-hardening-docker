@@ -54,17 +54,17 @@ Quest'ultima definisce delle pratiche mirate a ridurre la superficie di attacco 
 
 ### Livello Immagine (Dockerfile)
 
-- [1] **Minimal Base Image:** Sostituzione di `latest` con immagini leggere (es. `alpine`).
-- [2] **Version Pinning:** Utilizzo di tag specifici e immutabili.
-- [3] **Pacchetti minimi:** Rimozione di strumenti di sistema inutili al runtime (es. `curl`, `bash`).
-- [3] **Utente Non-Privilegiato:** Creazione e utilizzo di un utente `non-root` con permessi ristretti (direttiva `USER`).
-- [4] **Nessun Segreto:** Nessuna password o chiave API hardcoded nei layer dell'immagine.
+- [X] **Minimal Base Image:** Sostituzione di `latest` con immagini leggere (es. `alpine`).
+- [X] **Version Pinning:** Utilizzo di tag specifici e immutabili.
+- [X] **Pacchetti minimi:** Rimozione di strumenti di sistema inutili al runtime (es. `curl`, `bash`).
+- [X] **Utente Non-Privilegiato:** Creazione e utilizzo di un utente `non-root` con permessi ristretti (direttiva `USER`).
+- [ ] **Nessun Segreto:** Nessuna password o chiave API hardcoded nei layer dell'immagine.
 
 ### Livello Runtime (Docker Compose)
 
-- [5] **Gestione Segreti:** Password iniettate tramite file `.env` o secret store esterni.
-- [6] **Isolamento Filesystem:** Container avviati in modalità sola lettura (`read_only: true`).
-- [7] **Riduzione Privilegi (Capabilities):** Rimozione dei poteri del kernel superflui (`cap_drop: - ALL`).
-- [8] **Blocco Escalation:** Prevenzione dell'acquisizione di nuovi diritti (`security_opt: - no-new-privileges:true`).
-- [9] **Segmentazione Rete:** Creazione di reti isolate (es. il proxy Nginx non deve stare sulla stessa rete interna tra Node e Redis).
-- [10] **Resilienza:** Healthcheck configurati per monitorare lo stato di salute reale dei servizi.
+- [ ] **Gestione Segreti:** Password iniettate tramite file `.env` o secret store esterni.
+- [ ] **Isolamento Filesystem:** Container avviati in modalità sola lettura (`read_only: true`).
+- [ ] **Riduzione Privilegi (Capabilities):** Rimozione dei poteri del kernel superflui (`cap_drop: - ALL`).
+- [ ] **Blocco Escalation:** Prevenzione dell'acquisizione di nuovi diritti (`security_opt: - no-new-privileges:true`).
+- [ ] **Segmentazione Rete:** Creazione di reti isolate (es. il proxy Nginx non deve stare sulla stessa rete interna tra Node e Redis).
+- [ ] **Resilienza:** Healthcheck configurati per monitorare lo stato di salute reale dei servizi.
