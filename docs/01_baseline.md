@@ -58,7 +58,7 @@ Quest'ultima definisce delle pratiche mirate a ridurre la superficie di attacco 
 - [X] **Version Pinning:** Utilizzo di tag specifici e immutabili.
 - [X] **Pacchetti minimi:** Rimozione di strumenti di sistema inutili al runtime (es. `curl`, `bash`).
 - [X] **Utente Non-Privilegiato:** Creazione e utilizzo di un utente `non-root` con permessi ristretti (direttiva `USER`).
-- [ ] **Nessun Segreto:** Nessuna password o chiave API hardcoded nei layer dell'immagine.
+- [X] **Nessun Segreto:** Nessuna password o chiave API hardcoded nei layer dell'immagine.
 
 ### Livello Runtime (Docker Compose)
 
