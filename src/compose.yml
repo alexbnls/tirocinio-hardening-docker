@@ -7,6 +7,10 @@ services:
     networks:
       - backend #Redis vede solo rete interna
 
+    env_file:
+      - .env
+    command: redis-server --requirepass ${REDIS_PASSWORD} # Avvia Redis chiedendo la password
+
     read_only: true
     tmpfs:
       - /data #Redis usa questa directory per lavorare
@@ -24,6 +28,13 @@ services:
       - frontend #per ricevere traffico da Nginx
       - backend #per parlare con redis
     
+    env_file:
+      - .env
+    environment:
+      # Passiamo a Node.js le coordinate per trovare il database
+      - REDIS_HOST=redis
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+    
     read_only: true
     tmpfs:
       - /tmp #Node usa questa directory per i file temporanei
@@ -40,6 +51,12 @@ services:
     networks:
       - frontend #per ricevere traffico da Nginx
       - backend #per parlare con redis
+
+    env_file:
+      - .env
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
 
     read_only: true
     tmpfs:
