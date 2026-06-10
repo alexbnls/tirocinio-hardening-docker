@@ -3,8 +3,18 @@ services:
   redis:
     image: redis:7.2-alpine #Modificato in minimal image (fase 2)
     #Rimosso ports: '6379:6379', non accessibile dall'host
+    user: "999:999" #Avvia direttamente come utente 'redis', bypassando chown
     networks:
       - backend #Redis vede solo rete interna
+
+    read_only: true
+    tmpfs:
+      - /data #Redis usa questa directory per lavorare
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
   web1:
     restart: on-failure
     build: ./web
@@ -13,6 +23,15 @@ services:
     networks:
       - frontend #per ricevere traffico da Nginx
       - backend #per parlare con redis
+    
+    read_only: true
+    tmpfs:
+      - /tmp #Node usa questa directory per i file temporanei
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
   web2:
     restart: on-failure
     build: ./web
@@ -21,6 +40,15 @@ services:
     networks:
       - frontend #per ricevere traffico da Nginx
       - backend #per parlare con redis
+
+    read_only: true
+    tmpfs:
+      - /tmp #Node usa questa directory per i file temporanei
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
   nginx:
     build: ./nginx
     ports:
@@ -30,6 +58,14 @@ services:
     depends_on:
     - web1
     - web2
+
+    read_only: true
+    tmpfs:
+      - /tmp #Nginx (unprivileged) necessita di questa directory
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
 
 #Reti isolate
 networks:
