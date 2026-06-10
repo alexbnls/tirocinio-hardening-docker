@@ -62,9 +62,9 @@ Quest'ultima definisce delle pratiche mirate a ridurre la superficie di attacco 
 
 ### Livello Runtime (Docker Compose)
 
-- [ ] **Gestione Segreti:** Password iniettate tramite file `.env` o secret store esterni.
+- [X] **Gestione Segreti:** Password iniettate tramite file `.env` o secret store esterni.
 - [ ] **Isolamento Filesystem:** Container avviati in modalità sola lettura (`read_only: true`).
 - [ ] **Riduzione Privilegi (Capabilities):** Rimozione dei poteri del kernel superflui (`cap_drop: - ALL`).
 - [ ] **Blocco Escalation:** Prevenzione dell'acquisizione di nuovi diritti (`security_opt: - no-new-privileges:true`).
-- [ ] **Segmentazione Rete:** Creazione di reti isolate (es. il proxy Nginx non deve stare sulla stessa rete interna tra Node e Redis).
+- [X] **Segmentazione Rete:** Creazione di reti isolate (es. il proxy Nginx non deve stare sulla stessa rete interna tra Node e Redis).
 - [ ] **Resilienza:** Healthcheck configurati per monitorare lo stato di salute reale dei servizi.
