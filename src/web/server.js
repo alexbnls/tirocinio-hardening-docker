@@ -3,8 +3,9 @@ const express = require('express');
 const app = express();
 const redis = require('redis');
 const redisClient = redis.createClient({
-  host: 'redis',
-  port: 6379
+  host: process.env.REDIS_HOST || 'redis',
+  port: 6379,
+  password: process.env.REDIS_PASSWORD
 });
 
 app.get('/', function(req, res) {
