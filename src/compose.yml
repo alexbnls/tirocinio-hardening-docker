@@ -2,24 +2,37 @@
 services:
   redis:
     image: redis:7.2-alpine #Modificato in minimal image (fase 2)
-    ports:
-      - '6379:6379'
+    #Rimosso ports: '6379:6379', non accessibile dall'host
+    networks:
+      - backend #Redis vede solo rete interna
   web1:
     restart: on-failure
     build: ./web
     hostname: web1
-    ports:
-      - '81:5000'
+    #Rimosso ports: '81:5000', non accessibile dall'host
+    networks:
+      - frontend #per ricevere traffico da Nginx
+      - backend #per parlare con redis
   web2:
     restart: on-failure
     build: ./web
     hostname: web2
-    ports:
-      - '82:5000'
+    #Rimosso ports: '82:5000', non accessibile dall'host
+    networks:
+      - frontend #per ricevere traffico da Nginx
+      - backend #per parlare con redis
   nginx:
     build: ./nginx
     ports:
-    - '80:80'
+    - '8080:8080' #porta non privilegiata, accessibile dall'host
+    networks:
+      - frontend #non puo' toccare redis
     depends_on:
     - web1
     - web2
+
+#Reti isolate
+networks:
+  frontend:
+  backend:
+    internal: true #Impedisce accesso esterno
