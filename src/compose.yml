@@ -1,3 +1,6 @@
+# ==========================================
+# TEMPLATE LOGGING
+# ==========================================
 x-logging: &default-logging
   driver: "json-file"
   options:
@@ -5,120 +8,124 @@ x-logging: &default-logging
     max-file: "3"
 
 services:
+  # ----------------------------------------
+  # DATABASE (Redis)
+  # ----------------------------------------
   redis:
-    image: redis:7.2-alpine #Modificato in minimal image (fase 2)
-    #Rimosso ports: '6379:6379', non accessibile dall'host
-    user: "999:999" #Avvia direttamente come utente 'redis', bypassando chown
+    image: redis:7.2-alpine
+    user: "999:999"
     networks:
-      - backend #Redis vede solo rete interna
-
+      - backend
     env_file:
       - .env
-    command: redis-server --requirepass ${REDIS_PASSWORD} # Avvia Redis chiedendo la password
-
-    read_only: true
-    tmpfs:
-      - /data #Redis usa questa directory per lavorare
-    cap_drop:
-      - ALL
-    security_opt:
-      - no-new-privileges:true
-
+    command: redis-server --requirepass ${REDIS_PASSWORD}
     logging: *default-logging
-
+    
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
       timeout: 5s
       retries: 3
+    
+    read_only: true
+    tmpfs:
+      - /data
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
 
+  # ----------------------------------------
+  # WEB APP 1
+  # ----------------------------------------
   web1:
     restart: on-failure
     build: ./web
     hostname: web1
-    #Rimosso ports: '81:5000', non accessibile dall'host
     networks:
-      - frontend #per ricevere traffico da Nginx
-      - backend #per parlare con redis
-    
+      - frontend
+      - backend
     env_file:
       - .env
     environment:
-      # Passiamo a Node.js le coordinate per trovare il database
       - REDIS_HOST=redis
       - REDIS_PASSWORD=${REDIS_PASSWORD}
+    logging: *default-logging
+    
+    depends_on:
+      redis:
+        condition: service_healthy
     
     read_only: true
     tmpfs:
-      - /tmp #Node usa questa directory per i file temporanei
+      - /tmp
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
 
-    logging: *default-logging
-
-    depends_on:
-      redis:
-        condition: service_healthy
-
+  # ----------------------------------------
+  # WEB APP 2
+  # ----------------------------------------
   web2:
     restart: on-failure
     build: ./web
     hostname: web2
-    #Rimosso ports: '82:5000', non accessibile dall'host
     networks:
-      - frontend #per ricevere traffico da Nginx
-      - backend #per parlare con redis
-
+      - frontend
+      - backend
     env_file:
       - .env
     environment:
       - REDIS_HOST=redis
       - REDIS_PASSWORD=${REDIS_PASSWORD}
-
-    read_only: true
-    tmpfs:
-      - /tmp #Node usa questa directory per i file temporanei
-    cap_drop:
-      - ALL
-    security_opt:
-      - no-new-privileges:true
-
     logging: *default-logging
-
+    
     depends_on:
       redis:
         condition: service_healthy
 
-  nginx:
-    build: ./nginx
-    ports:
-    - '8080:8080' #porta non privilegiata, accessibile dall'host
-    networks:
-      - frontend #non puo' toccare redis
-    depends_on:
-    - web1
-    - web2
-
     read_only: true
     tmpfs:
-      - /tmp #Nginx (unprivileged) necessita di questa directory
+      - /tmp
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
 
+  # ----------------------------------------
+  # PROXY (Nginx)
+  # ----------------------------------------
+  nginx:
+    build: ./nginx
+    ports:
+      - '8080:8080'
+    networks:
+      - frontend
     logging: *default-logging
-
+    
+    depends_on:
+      - web1
+      - web2
+      
     healthcheck:
       test: ["CMD", "wget", "--quiet", "--spider", "http://localhost:8080/"]
       interval: 15s
       timeout: 5s
       retries: 3
 
-#Reti isolate
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+# ==========================================
+# RETI ISOLATE
+# ==========================================
 networks:
   frontend:
   backend:
-    internal: true #Impedisce accesso esterno
+    internal: true
