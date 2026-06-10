@@ -3,6 +3,7 @@
 L'obiettivo di questa fase è stato applicare le best practice di sicurezza a livello costruttivo (Dockerfile), eliminando le variabili temporali per garantire build riproducibili e riducendo drasticamente la superficie di attacco.
 
 **Nota**: Redis impostato su minimal image nel `compose.yml`, siccome il Dockerfile non è presente ed usa una configurazione default.
+
 ## 1. Implementazioni Tecniche
 
 - **Version Pinning & Alpine:** Sostituiti i tag `latest` con versioni specifiche basate su Alpine Linux, garantendo la **riproducibilità della build** nel tempo.
