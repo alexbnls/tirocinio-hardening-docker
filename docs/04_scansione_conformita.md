@@ -33,7 +33,7 @@ La seguente matrice verifica il rispetto delle policy di sicurezza architettural
 | **Kernel Hardening** | Runtime | PASS | Revoca totale dei poteri via `cap_drop: ALL`. |
 | **Privilege Escalation** | Runtime | PASS | Blocco escalation SUID tramite `no-new-privileges: true`. |
 | **Network Segmentation** | Runtime | PASS | Isolamento backend su rete privata (`internal: true`). Solo la porta non privilegiata 8080 del Proxy è esposta sull'host. |
-| **Healthchecks & Logging**| Runtime | PASS | JSON log rotation (max 10MB x 3) e controlli di salute nativi attivati per sequenza di avvio sicura. |
+| **Healthchecks & Logging** | Runtime | PASS | JSON log rotation (max 10MB x 3) e controlli di salute nativi attivati per sequenza di avvio sicura. |
 
 ## 3. Gestione del Rischio (Risk Acceptance)
 
