@@ -1,0 +1,198 @@
+
+Report Summary
+
+┌──────────────────────────────────┬────────┬─────────────────┬─────────┐
+│              Target              │  Type  │ Vulnerabilities │ Secrets │
+├──────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ src-nginx:latest (alpine 3.23.4) │ alpine │       46        │    -    │
+└──────────────────────────────────┴────────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+src-nginx:latest (alpine 3.23.4)
+================================
+Total: 46 (UNKNOWN: 0, LOW: 24, MEDIUM: 19, HIGH: 3, CRITICAL: 0)
+
+┌────────────┬────────────────┬──────────┬────────┬───────────────────┬───────────────┬──────────────────────────────────────────────────────────────┐
+│  Library   │ Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                            Title                             │
+├────────────┼────────────────┼──────────┼────────┼───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ curl       │ CVE-2025-14017 │ MEDIUM   │ fixed  │ 8.17.0-r1         │ 8.19.0-r0     │ curl: curl: Security bypass due to global TLS option changes │
+│            │                │          │        │                   │               │ in multi-threaded...                                         │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2025-14017                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-1965  │          │        │                   │               │ curl: curl: Authentication bypass due to incorrect           │
+│            │                │          │        │                   │               │ connection reuse with Negotiate authentication...            │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-1965                    │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-3783  │          │        │                   │               │ curl: curl: Information disclosure via OAuth2 bearer token   │
+│            │                │          │        │                   │               │ leakage during HTTP(S) redirect...                           │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-3783                    │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-3784  │          │        │                   │               │ curl: curl: Unauthorized access due to improper HTTP proxy   │
+│            │                │          │        │                   │               │ connection reuse                                             │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-3784                    │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-3805  │          │        │                   │               │ curl: curl: Arbitrary code execution or Denial of Service    │
+│            │                │          │        │                   │               │ via use-after-free in...                                     │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-3805                    │
+│            ├────────────────┼──────────┤        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2025-14524 │ LOW      │        │                   │               │ curl: Information disclosure via cross-protocol redirect     │
+│            │                │          │        │                   │               │ with OAuth2 bearer token                                     │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2025-14524                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2025-14819 │          │        │                   │               │ curl: libcurl: Improper certificate validation due to cached │
+│            │                │          │        │                   │               │ TLS settings reuse                                           │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2025-14819                   │
+├────────────┼────────────────┼──────────┤        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libcrypto3 │ CVE-2026-45447 │ HIGH     │        │ 3.5.6-r0          │ 3.5.7-r0      │ openssl: Heap Use-After-Free in OpenSSL PKCS7_verify()       │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-45447                   │
+│            ├────────────────┼──────────┤        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-34182 │ MEDIUM   │        │                   │               │ openssl: CMS AuthEnvelopedData Processing May Accept Forged  │
+│            │                │          │        │                   │               │ Messages                                                     │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-34182                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-34183 │          │        │                   │               │ openssl: Unbounded Memory Growth in the QUIC PATH_CHALLENGE  │
+│            │                │          │        │                   │               │ Handler                                                      │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-34183                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-42764 │          │        │                   │               │ openssl: NULL pointer dereference in QUIC server initial     │
+│            │                │          │        │                   │               │ packet handling                                              │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-42764                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-45445 │          │        │                   │               │ openssl: AES-OCB IV Ignored on EVP_Cipher() Path             │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-45445                   │
+│            ├────────────────┼──────────┤        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-34180 │ LOW      │        │                   │               │ openssl: OpenSSL: Heap buffer over-read in ASN.1 decoding    │
+│            │                │          │        │                   │               │ can lead to denial...                                        │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-34180                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-34181 │          │        │                   │               │ openssl: PKCS#12 Files with PBMAC1 Are Accepted with Short   │
+│            │                │          │        │                   │               │ HMAC Keys                                                    │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-34181                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-42766 │          │        │                   │               │ openssl: Possible NULL Dereference in Password-Based CMS     │
+│            │                │          │        │                   │               │ Decryption                                                   │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-42766                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-42767 │          │        │                   │               │ openssl: NULL Pointer Dereference in CRMF EncryptedValue     │
+│            │                │          │        │                   │               │ Decryption                                                   │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-42767                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-42768 │          │        │                   │               │ openssl: Multi-RecipientInfo Bleichenbacher Oracle in        │
+│            │                │          │        │                   │               │ CMS_decrypt() and PKCS7_decrypt()                            │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-42768                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-42769 │          │        │                   │               │ openssl: Trust-Anchor Substitution via cert/issuer Typo in   │
+│            │                │          │        │                   │               │ CMP rootCaKeyUpdate                                          │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-42769                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-42770 │          │        │                   │               │ openssl: FFC-DH Peer Validation Uses Attacker-Supplied q     │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-42770                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-45446 │          │        │                   │               │ openssl: Incorrect Tag Processing for Empty Messages in      │
+│            │                │          │        │                   │               │ AES-GCM-SIV and AES-SIV modes...                             │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-45446                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-7383  │          │        │                   │               │ openssl: OpenSSL: Heap buffer overflow due to signed integer │
+│            │                │          │        │                   │               │ overflow in Unicode...                                       │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-7383                    │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-9076  │          │        │                   │               │ openssl: OpenSSL: Denial of Service due to heap              │
+│            │                │          │        │                   │               │ out-of-bounds read in CMS...                                 │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-9076                    │
+├────────────┼────────────────┼──────────┤        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libcurl    │ CVE-2025-14017 │ MEDIUM   │        │ 8.17.0-r1         │ 8.19.0-r0     │ curl: curl: Security bypass due to global TLS option changes │
+│            │                │          │        │                   │               │ in multi-threaded...                                         │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2025-14017                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-1965  │          │        │                   │               │ curl: curl: Authentication bypass due to incorrect           │
+│            │                │          │        │                   │               │ connection reuse with Negotiate authentication...            │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-1965                    │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-3783  │          │        │                   │               │ curl: curl: Information disclosure via OAuth2 bearer token   │
+│            │                │          │        │                   │               │ leakage during HTTP(S) redirect...                           │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-3783                    │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-3784  │          │        │                   │               │ curl: curl: Unauthorized access due to improper HTTP proxy   │
+│            │                │          │        │                   │               │ connection reuse                                             │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-3784                    │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-3805  │          │        │                   │               │ curl: curl: Arbitrary code execution or Denial of Service    │
+│            │                │          │        │                   │               │ via use-after-free in...                                     │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-3805                    │
+│            ├────────────────┼──────────┤        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2025-14524 │ LOW      │        │                   │               │ curl: Information disclosure via cross-protocol redirect     │
+│            │                │          │        │                   │               │ with OAuth2 bearer token                                     │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2025-14524                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2025-14819 │          │        │                   │               │ curl: libcurl: Improper certificate validation due to cached │
+│            │                │          │        │                   │               │ TLS settings reuse                                           │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2025-14819                   │
+├────────────┼────────────────┼──────────┤        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libpng     │ CVE-2026-40930 │ MEDIUM   │        │ 1.6.57-r0         │ 1.6.58-r1     │ LIBPNG is a reference library for use in applications that   │
+│            │                │          │        │                   │               │ process PNG...                                               │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-40930                   │
+├────────────┼────────────────┼──────────┤        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libssl3    │ CVE-2026-45447 │ HIGH     │        │ 3.5.6-r0          │ 3.5.7-r0      │ openssl: Heap Use-After-Free in OpenSSL PKCS7_verify()       │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-45447                   │
+│            ├────────────────┼──────────┤        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-34182 │ MEDIUM   │        │                   │               │ openssl: CMS AuthEnvelopedData Processing May Accept Forged  │
+│            │                │          │        │                   │               │ Messages                                                     │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-34182                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-34183 │          │        │                   │               │ openssl: Unbounded Memory Growth in the QUIC PATH_CHALLENGE  │
+│            │                │          │        │                   │               │ Handler                                                      │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-34183                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-42764 │          │        │                   │               │ openssl: NULL pointer dereference in QUIC server initial     │
+│            │                │          │        │                   │               │ packet handling                                              │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-42764                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-45445 │          │        │                   │               │ openssl: AES-OCB IV Ignored on EVP_Cipher() Path             │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-45445                   │
+│            ├────────────────┼──────────┤        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-34180 │ LOW      │        │                   │               │ openssl: OpenSSL: Heap buffer over-read in ASN.1 decoding    │
+│            │                │          │        │                   │               │ can lead to denial...                                        │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-34180                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-34181 │          │        │                   │               │ openssl: PKCS#12 Files with PBMAC1 Are Accepted with Short   │
+│            │                │          │        │                   │               │ HMAC Keys                                                    │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-34181                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-42766 │          │        │                   │               │ openssl: Possible NULL Dereference in Password-Based CMS     │
+│            │                │          │        │                   │               │ Decryption                                                   │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-42766                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-42767 │          │        │                   │               │ openssl: NULL Pointer Dereference in CRMF EncryptedValue     │
+│            │                │          │        │                   │               │ Decryption                                                   │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-42767                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-42768 │          │        │                   │               │ openssl: Multi-RecipientInfo Bleichenbacher Oracle in        │
+│            │                │          │        │                   │               │ CMS_decrypt() and PKCS7_decrypt()                            │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-42768                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-42769 │          │        │                   │               │ openssl: Trust-Anchor Substitution via cert/issuer Typo in   │
+│            │                │          │        │                   │               │ CMP rootCaKeyUpdate                                          │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-42769                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-42770 │          │        │                   │               │ openssl: FFC-DH Peer Validation Uses Attacker-Supplied q     │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-42770                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-45446 │          │        │                   │               │ openssl: Incorrect Tag Processing for Empty Messages in      │
+│            │                │          │        │                   │               │ AES-GCM-SIV and AES-SIV modes...                             │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-45446                   │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-7383  │          │        │                   │               │ openssl: OpenSSL: Heap buffer overflow due to signed integer │
+│            │                │          │        │                   │               │ overflow in Unicode...                                       │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-7383                    │
+│            ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-9076  │          │        │                   │               │ openssl: OpenSSL: Denial of Service due to heap              │
+│            │                │          │        │                   │               │ out-of-bounds read in CMS...                                 │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-9076                    │
+├────────────┼────────────────┼──────────┤        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libxml2    │ CVE-2026-6732  │ HIGH     │        │ 2.13.9-r0         │ 2.13.9-r1     │ libxml2: libxml2: Denial of Service via crafted              │
+│            │                │          │        │                   │               │ XSD-validated document                                       │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-6732                    │
+└────────────┴────────────────┴──────────┴────────┴───────────────────┴───────────────┴──────────────────────────────────────────────────────────────┘
