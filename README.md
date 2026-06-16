@@ -17,7 +17,8 @@ Il progetto **accademico** dimostra la transizione da un'architettura di base al
 
 Il progetto è organizzato in modo da mostrare il "prima", il "durante" e il "dopo" del processo di hardening:
 
-* **`nginx-node-redis/` (Baseline):** Contiene il codice sorgente originale dell'applicazione demo, non modificato e vulnerabile.
+> **Baseline di partenza:** L'auditing iniziale (Fase 1) è stato condotto sull'applicazione demo ufficiale [dockersamples/nginx-node-redis](https://github.com/dockersamples/nginx-node-redis).
+
 * **`src/` (Hardened):** Contiene il codice dell'applicazione messa in sicurezza. Qui si trovano i `Dockerfile` ottimizzati (multi-stage) e il `compose.yml` blindato con le restrizioni di kernel e di rete.
 * **`docs/` (Reportistica):** Contiene la documentazione dettagliata di ogni singola fase del tirocinio:
   * `00_pipeline.md`: Flusso di lavoro generale.
