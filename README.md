@@ -7,7 +7,7 @@
 
 ---
 
->**Nota**: Il deliverable (documento) finale risiede in `docs/05_guida_template.md`
+> ⚠️ **Nota**: Il deliverable (documento) finale risiede in `docs/05_guida_template.md`
 
 Questo repository contiene l'intero lavoro di analisi, mitigazione e messa in sicurezza (hardening) di un'infrastruttura a microservizi basata su Docker.
 
