@@ -5,6 +5,10 @@
 * **Candidato:** Alessandro De Bonis
 * **Relatore:** Prof. Arcangelo Castiglione
 
+---
+
+>**Nota**: Il deliverable (documento) finale risiede in `docs/05_guida_template.md`
+
 Questo repository contiene l'intero lavoro di analisi, mitigazione e messa in sicurezza (hardening) di un'infrastruttura a microservizi basata su Docker.
 
 Il progetto **accademico** dimostra la transizione da un'architettura di base altamente vulnerabile a un ambiente *Zero Trust Execution Environment*, applicando rigorosamente le best practice di sicurezza CIS-like sia in fase di build (immagini) che a runtime (orchestrazione).
