@@ -3,7 +3,7 @@
 **Progetto di Tirocinio Universitario**:
 
 * **Candidato:** Alessandro De Bonis
-* **Relatore:** Prof. Arcangelo Castiglione
+* **Tutor Accademico:** Prof. Arcangelo Castiglione
 
 ---
 
